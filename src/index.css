@@ -1,0 +1,666 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   MUGAWER (مُجاور) Tailwind v4 Theme — Authoritative Source: DESIGN.md
+   Palette 60/30/10: Emerald #0F5B4A, Cream #F3EAD8, Canary #FFD60A
+   ========================================================================== */
+@theme {
+  /* Brand Palette Colors */
+  --color-primary: #0F5B4A;
+  --color-secondary: #F3EAD8;
+  --color-accent: #FFD60A;
+  --color-accent-hover: #F0C400;
+  --color-ink: #12352C;
+  --color-emerald-deep: #0A4237;
+  --color-emerald-tint: #1B7360;
+  --color-cream-warm: #EDE0C8;
+  --color-dark-surface: #0E4A3D;
+  --color-dark-card: #14584A;
+
+  /* Radii Scale (90% UI scale aligned with DESIGN.md proportions) */
+  --radius-sm: 7px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-capsule: 999px;
+
+  /* Spacing Scale (DESIGN.md — prefixed so Tailwind max-w-xs..xl remain intact) */
+  --spacing-space-xs: 4px;
+  --spacing-space-sm: 8px;
+  --spacing-space-md: 16px;
+  --spacing-space-lg: 24px;
+  --spacing-space-xl: 40px;
+  --spacing-space-xxl: 64px;
+
+  /* Typography Families — 4-Role Sitewide Arabic + English System */
+  --font-ui: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
+  --font-heading: "El Messiri", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-poster: "Lalezar", "El Messiri", "IBM Plex Sans Arabic", sans-serif;
+  --font-accent: "Aref Ruqaa", "El Messiri", serif;
+  --font-sans: var(--font-ui);
+
+  /* Cap display/bold utilities at real loaded weight 700 (no faux bold synthesis) */
+  --font-weight-extrabold: 700;
+  --font-weight-black: 700;
+
+  /* Motion Timings (DESIGN.md) */
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-tap: ease-out;
+  --duration-levitate: 3200ms;
+  --duration-reveal: 720ms;
+  --duration-tap: 150ms;
+
+  /* Palette-tinted Shadows */
+  --shadow-card: 0 8px 32px rgba(15, 91, 74, 0.14);
+  --shadow-card-hover: 0 16px 38px rgba(15, 91, 74, 0.24);
+  --shadow-card-dark-hover: 0 18px 42px rgba(4, 28, 22, 0.54);
+  --shadow-float: 0 12px 36px rgba(10, 66, 55, 0.32);
+}
+
+:root {
+  --bg-page: #0F5B4A;
+  --bg-navbar: rgba(255, 255, 255, 0.80);
+  --border-navbar: rgba(15, 91, 74, 0.16);
+  --text-main: #12352C;
+  --shadow-nav-float: 0 12px 36px rgba(10, 66, 55, 0.30);
+}
+
+.dark {
+  --bg-page: #0A4237;
+  --bg-navbar: rgba(10, 66, 55, 0.72);
+  --border-navbar: rgba(255, 255, 255, 0.20);
+  --text-main: #F3EAD8;
+  --shadow-nav-float: 0 14px 40px rgba(4, 28, 22, 0.50);
+}
+
+@layer base {
+  /* Base document: 90% root UI scale preserved; body floor >= 16px; default Role A font-ui */
+  html {
+    font-size: 90%;
+    font-family: var(--font-ui);
+    font-synthesis: none;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    overflow-x: clip;
+    width: 100%;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  body {
+    font-family: var(--font-ui);
+    font-size: max(1rem, 16px);
+    overflow-x: clip;
+    width: 100%;
+  }
+
+  html[lang="ar"] body {
+    font-family: var(--font-ui);
+    font-size: max(1rem, 16px);
+    line-height: 1.8;
+    letter-spacing: 0;
+    word-spacing: normal;
+  }
+
+  html[lang="en"] body {
+    font-family: var(--font-ui);
+    font-size: max(1rem, 16px);
+    line-height: 1.6;
+  }
+
+  /* Semantic headings default to Role B (El Messiri) with balanced wrap & Arabic line-height */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] h4 {
+    line-height: 1.35;
+  }
+
+  html[lang="en"] h1,
+  html[lang="en"] h2,
+  html[lang="en"] h3,
+  html[lang="en"] h4 {
+    line-height: 1.25;
+  }
+
+  /* Tabular numerals on tables */
+  table,
+  th,
+  td {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Strict Arabic RTL typography rules: zero letter-spacing, normal word-spacing, no uppercase, no italic */
+[dir="rtl"],
+[dir="rtl"] *,
+:lang(ar),
+:lang(ar) * {
+  letter-spacing: 0 !important;
+  word-spacing: normal;
+}
+
+html[lang="ar"] *,
+:lang(ar),
+:lang(ar) * {
+  text-transform: none !important;
+  font-style: normal !important;
+}
+
+/* Bilingual Role C (Poster Display): Lalezar 400 in Arabic, El Messiri 700 in English */
+.font-poster {
+  font-family: var(--font-poster);
+  font-weight: 400 !important;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+html[lang="en"] .font-poster {
+  font-family: var(--font-heading);
+  font-weight: 700 !important;
+  line-height: 1.2;
+}
+
+/* Bilingual Role D (Accent Script): Aref Ruqaa in Arabic, El Messiri 500 italic-free in English */
+.font-accent {
+  font-family: var(--font-accent);
+  font-weight: 400;
+  line-height: 1.6;
+  font-style: normal;
+}
+
+html[lang="en"] .font-accent {
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.45;
+}
+
+/* Fluid multi-screen containers (16:9, 16:10, 4:3, tablet, mobile, ultrawide) */
+.container-fluid {
+  width: 100%;
+  max-width: min(92%, 82rem);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.8vw, 2.25rem);
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: min(92%, 66rem);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.8vw, 2.25rem);
+}
+
+/* Native CSS sticky slide-over layers (zero RTL fixed-pinning jump, zero stutter) */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .slide-sticky-layer {
+    position: sticky;
+    top: var(--slide-sticky-top, 0px);
+  }
+}
+
+/* Fluid Type Scale (Prompt 10) */
+.type-poster {
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+html[lang="en"] .type-poster {
+  font-size: clamp(2rem, 4.4vw, 3.35rem);
+  line-height: 1.2;
+}
+
+.type-poster-banner {
+  font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+html[lang="en"] .type-poster-banner {
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.type-display {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
+  text-wrap: balance;
+}
+
+html[lang="ar"] .type-display {
+  line-height: 1.35;
+}
+
+html[lang="en"] .type-display {
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  line-height: 1.2;
+}
+
+.type-h1 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  text-wrap: balance;
+}
+
+html[lang="ar"] .type-h1 {
+  line-height: 1.35;
+}
+
+html[lang="en"] .type-h1 {
+  line-height: 1.25;
+}
+
+.type-h2 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  text-wrap: balance;
+}
+
+html[lang="ar"] .type-h2 {
+  line-height: 1.35;
+}
+
+html[lang="en"] .type-h2 {
+  line-height: 1.3;
+}
+
+/* Role D taglines: strictly >= 20px, ~1.25rem–1.75rem */
+.type-accent {
+  font-size: clamp(20px, 2.1vw, 1.75rem);
+  line-height: 1.6;
+}
+
+.type-caption {
+  font-size: 0.875rem;
+}
+
+/* Latin wordmark (Header/Footer brand name = Role B El Messiri 700) */
+.font-brand-latin {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Tabular numerals for prices, balances, counts and tables */
+.num-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-value {
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Directional icon mirroring in RTL */
+.icon-directional {
+  transition: transform var(--duration-tap) var(--ease-tap);
+}
+
+html[dir="rtl"] .icon-directional {
+  transform: scaleX(-1);
+}
+
+/* Capsule Navbar Glassmorphism (identical height in light & dark, lighter blur for 60fps scroll) */
+.glass-navbar {
+  background-color: var(--bg-navbar);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-navbar);
+  box-shadow: var(--shadow-nav-float);
+}
+
+/* GPU-friendly card & button micro-interactions (transform & opacity only, fine-pointer hover) */
+.card-interactive {
+  position: relative;
+  transition: transform var(--duration-tap) var(--ease-tap);
+}
+
+.card-interactive-shadow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms var(--ease-reveal);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.dark .card-interactive-shadow {
+  box-shadow: var(--shadow-card-dark-hover);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-interactive:hover {
+    transform: translate3d(0, -3px, 0);
+  }
+  .card-interactive:hover > .card-interactive-shadow {
+    opacity: 1;
+  }
+}
+
+.card-interactive:active {
+  transform: scale(0.97);
+}
+
+.btn-interactive {
+  transition:
+    transform var(--duration-tap) var(--ease-tap),
+    background-color var(--duration-tap) var(--ease-tap),
+    color var(--duration-tap) var(--ease-tap),
+    border-color var(--duration-tap) var(--ease-tap);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-interactive:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.btn-interactive:active {
+  transform: scale(0.97);
+}
+
+/* Anti-gravity levitation (DESIGN.md: 3000ms ease-in-out) — hero stage */
+@keyframes mugawer-levitate {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.animate-levitate {
+  animation: mugawer-levitate var(--duration-levitate) ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Soft per-card floating motion (uses independent CSS translate so it never conflicts with transform reveals or hover lift) */
+@keyframes mugawer-card-float {
+  0%, 100% {
+    translate: 0 0px;
+  }
+  50% {
+    translate: 0 calc(var(--card-float-amp, 5px) * -1);
+  }
+}
+
+.card-float {
+  animation: mugawer-card-float var(--card-float-duration, 4.2s) ease-in-out var(--card-float-delay, 0s) infinite;
+}
+
+.card-float:focus-within {
+  animation-play-state: paused;
+}
+
+/* Sparse background motif slow drift & gentle rotation (GPU transform only) */
+@keyframes mugawer-bg-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(8px, -12px, 0) rotate(5deg);
+  }
+}
+
+@keyframes mugawer-bg-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(7deg);
+  }
+  50% {
+    transform: translate3d(-9px, -10px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes mugawer-bg-drift-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(6px, 11px, 0) rotate(7deg);
+  }
+}
+
+.bg-drift-a {
+  animation: mugawer-bg-drift-a 14s ease-in-out infinite;
+}
+
+.bg-drift-b {
+  animation: mugawer-bg-drift-b 16.5s ease-in-out -4s infinite;
+}
+
+.bg-drift-c {
+  animation: mugawer-bg-drift-c 18.5s ease-in-out -8s infinite;
+}
+
+/* Business app drawn SVG backdrop slow drift + gentle rotation (24s–40s, transform & opacity only) */
+@keyframes biz-float-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3deg);
+    opacity: 0.94;
+  }
+  50% {
+    transform: translate3d(10px, -14px, 0) rotate(3deg);
+    opacity: 1;
+  }
+}
+
+@keyframes biz-float-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(3deg);
+    opacity: 0.96;
+  }
+  50% {
+    transform: translate3d(-11px, 12px, 0) rotate(-3deg);
+    opacity: 1;
+  }
+}
+
+@keyframes biz-float-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2.5deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(8px, 13px, 0) rotate(2.5deg);
+    opacity: 1;
+  }
+}
+
+@keyframes biz-float-d {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(2.5deg);
+    opacity: 0.93;
+  }
+  50% {
+    transform: translate3d(-9px, -11px, 0) rotate(-2.5deg);
+    opacity: 1;
+  }
+}
+
+.biz-float-a {
+  animation-name: biz-float-a;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.biz-float-b {
+  animation-name: biz-float-b;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.biz-float-c {
+  animation-name: biz-float-c;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.biz-float-d {
+  animation-name: biz-float-d;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.biz-backdrop-paused .biz-backdrop-drift {
+  animation-play-state: paused !important;
+}
+
+/* Business app layered emerald card shadow + 180ms 2px hover lift */
+.biz-card-shadow {
+  box-shadow: 0 1px 2px rgba(15, 91, 74, 0.05), 0 10px 20px -12px rgba(15, 91, 74, 0.20);
+}
+
+.dark .biz-card-shadow {
+  box-shadow: 0 1px 2px rgba(4, 28, 22, 0.28), 0 12px 24px -12px rgba(4, 28, 22, 0.52);
+}
+
+.biz-card-hover {
+  transition:
+    transform 180ms ease-out,
+    box-shadow 180ms ease-out,
+    border-color 180ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .biz-card-hover:hover {
+    transform: translate3d(0, -2px, 0);
+    box-shadow: 0 2px 6px rgba(15, 91, 74, 0.08), 0 14px 26px -12px rgba(15, 91, 74, 0.26);
+  }
+  .dark .biz-card-hover:hover {
+    box-shadow: 0 2px 8px rgba(4, 28, 22, 0.36), 0 16px 30px -12px rgba(4, 28, 22, 0.62);
+  }
+}
+
+/* Respect reduced motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-levitate,
+  .card-float,
+  .bg-drift-item,
+  .biz-backdrop-drift {
+    animation: none !important;
+    transform: none !important;
+    translate: none !important;
+    will-change: auto;
+  }
+  .card-interactive,
+  .card-interactive:hover,
+  .card-interactive:active,
+  .btn-interactive,
+  .btn-interactive:hover,
+  .btn-interactive:active,
+  .biz-card-hover,
+  .biz-card-hover:hover {
+    transition: none !important;
+    transform: none !important;
+  }
+  .card-interactive-shadow {
+    transition: none !important;
+  }
+}
+
+/* Accessible focus outlines inside brand palette */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Brand styling for interactive Leaflet / OpenStreetMap map in Citizens app */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 1;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(15, 91, 74, 0.22) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(18, 53, 44, 0.14) !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: #f3ead8 !important;
+  color: #0f5b4a !important;
+  border-color: rgba(15, 91, 74, 0.16) !important;
+  font-weight: 800 !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #0f5b4a !important;
+  color: #ffd60a !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(243, 234, 216, 0.9) !important;
+  color: #12352c !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+  border-top-left-radius: 6px;
+}
+
+.leaflet-control-attribution a {
+  color: #0f5b4a !important;
+  font-weight: 700;
+}
+
+.mugawer-leaflet-pin {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Clean print formatting for Business Invoices & Monthly Reports */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #12352c !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: 1px solid rgba(15, 91, 74, 0.25) !important;
+    background: #ffffff !important;
+    color: #12352c !important;
+    break-inside: avoid;
+  }
+}
+
+

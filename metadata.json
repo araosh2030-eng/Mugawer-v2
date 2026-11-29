@@ -1,0 +1,8 @@
+{
+  "name": "MUGAWER — مُجاور",
+  "description": "سوق التدوير في منطقتك — حوّل مخلفاتك لكاش أو مكافآت من باب بيتك. MUGAWER — Neighborhood recycling marketplace.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
