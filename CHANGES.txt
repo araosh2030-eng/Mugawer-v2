@@ -1,0 +1,16 @@
+Mugawer deployment update files
+
+Copy/merge these files into the project root, keeping their names. All files below belong at the project root (same level as package.json). Do not replace any other project files.
+
+Added or changed for deployment:
+- package.json (updated production build and start scripts, Node engine, esbuild version)
+- package-lock.json (new locked npm dependencies)
+- server.ts (graceful shutdown and startup configuration logging)
+- Dockerfile (new container build and runtime setup)
+- docker-compose.yml (new service and persistent data volume setup)
+- .dockerignore (new Docker build exclusions)
+- .env.example (new environment configuration example)
+- DEPLOY.md (new deployment steps)
+- README.md (updated to point to the deployment guide)
+
+No scripts/ files differed from the original project, so none are included.

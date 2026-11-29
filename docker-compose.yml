@@ -1,0 +1,56 @@
+# =============================================================================
+#  MUGAWER — docker-compose for a single-server deployment
+# -----------------------------------------------------------------------------
+#  Start:   docker compose up -d --build
+#  Logs:    docker compose logs -f
+#  Stop:    docker compose down
+#
+#  What it does:
+#    - builds the image from ./Dockerfile
+#    - publishes the app on host port 3000 (change HOST_PORT to use another)
+#    - keeps the SQLite database in ./data on the server, outside the container
+#    - restarts automatically after a crash or a server reboot
+#    - Docker health-checks /api/health
+# =============================================================================
+
+services:
+  mugawer:
+    build: .
+    image: mugawer:latest
+    container_name: mugawer
+    restart: unless-stopped
+
+    ports:
+      # host port : container port. The container always listens on 3000.
+      - "${HOST_PORT:-3000}:3000"
+
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      # SQLite file inside the container (the ./data folder is mounted below).
+      MUGAWER_DB_PATH: /app/data/mugawer.sqlite
+      # Optional: allow the site to be embedded in an iframe (CSP frame-ancestors).
+      # Leave empty to keep the default (no framing allowed).
+      CSP_FRAME_ANCESTORS: "${CSP_FRAME_ANCESTORS:-}"
+
+    volumes:
+      # Your data lives here: mugawer.sqlite + data/backups/*.sqlite
+      - ./data:/app/data
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+    # Keep container logs small (Docker's default can fill a disk over months).
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

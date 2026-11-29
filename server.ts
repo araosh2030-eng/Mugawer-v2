@@ -3557,6 +3557,36 @@ async function startServer() {
   httpServer.requestTimeout = 15_000;
   httpServer.headersTimeout = 10_000;
   httpServer.keepAliveTimeout = 65_000;
+
+  // Graceful shutdown for containers and process managers (docker stop, pm2,
+  // systemd all send SIGTERM): stop accepting connections, finish in-flight
+  // requests, close SQLite cleanly so the WAL is flushed, then exit.
+  let shuttingDown = false;
+  const shutdown = (signal: string): void => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    console.log(`[server] ${signal} received — closing HTTP server...`);
+    httpServer.close(() => {
+      try {
+        db.close();
+      } catch {
+        /* already closed */
+      }
+      console.log('[server] Closed cleanly.');
+      process.exit(0);
+    });
+    // Hard stop if a request refuses to finish in time.
+    setTimeout(() => {
+      console.error('[server] Forced exit after 10s.');
+      process.exit(1);
+    }, 10_000).unref();
+  };
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
+
+  console.log(
+    `[server] NODE_ENV=${process.env.NODE_ENV ?? 'development'} PORT=${port} DB=${process.env.MUGAWER_DB_PATH?.trim() || 'data/mugawer.sqlite'}`
+  );
 }
 
 const isDirectEntry =

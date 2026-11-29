@@ -1,0 +1,29 @@
+# Files Docker should NOT send to the build context.
+# Smaller context = faster builds, and no secrets or local data in the image.
+
+node_modules
+dist
+server.js
+scripts-dist
+
+# Local database + backups (they live on a mounted volume in production)
+data
+
+# Secrets and local env files (only .env.example is allowed through)
+.env
+.env.*
+!.env.example
+
+# Dev / tooling leftovers
+.git
+.gitignore
+.aistudio
+*.log
+npm-debug.log*
+coverage
+.DS_Store
+
+# Docs are not needed to build or run the app
+docs
+README.md
+DEPLOY.md

@@ -1,14 +1,16 @@
 {
-  "name": "react-example",
+  "name": "mugawer",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
-    "start": "node server.ts",
-    "build": "vite build",
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "vite build",
+    "build:server": "esbuild server.ts --bundle --platform=node --target=node22 --format=esm --packages=external --outfile=server.js && esbuild scripts/db-seed.ts --bundle --platform=node --target=node22 --format=esm --packages=external --outfile=scripts-dist/db-seed.js && esbuild scripts/db-backup.ts --bundle --platform=node --target=node22 --format=esm --packages=external --outfile=scripts-dist/db-backup.js && esbuild scripts/ledger-check.ts --bundle --platform=node --target=node22 --format=esm --packages=external --outfile=scripts-dist/ledger-check.js",
+    "start": "node server.js",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
+    "clean": "rm -rf dist server.js scripts-dist",
     "lint": "tsc --noEmit",
     "db:backup": "tsx scripts/db-backup.ts",
     "db:seed": "tsx scripts/db-seed.ts",
@@ -38,10 +40,13 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.2",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",
     "@types/express": "^4.17.21"
+  },
+  "engines": {
+    "node": ">=22.5.0"
   }
 }
